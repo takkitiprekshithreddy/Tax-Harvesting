@@ -73,7 +73,10 @@ export default function HoldingsTable({
         <EmptyState />
       ) : (
         <>
-          <table className="w-full text-left text-sm whitespace-nowrap relative">
+          {/* overflow-x-auto is scoped to this div — the table scrolls inside the card on mobile,
+              not the whole page (html/body has overflow-x:hidden for that) */}
+          <div className="overflow-x-auto w-full" style={{ WebkitOverflowScrolling: 'touch' }}>
+          <table className="w-full text-left text-sm whitespace-nowrap relative" style={{ minWidth: '640px' }}>
             <thead className="bg-gray-50 dark:bg-[#0B1426]/50 text-gray-500 dark:text-gray-400 font-medium border-b border-gray-100 dark:border-slate-800">
               <tr>
                 <th className="p-3 lg:p-4 w-12 text-center">
@@ -92,7 +95,7 @@ export default function HoldingsTable({
                   <br />
                   <span className="text-xs text-gray-400 font-normal">Avg Buy Price</span>
                 </th>
-                <th className="p-3 lg:p-4 text-right hidden sm:table-cell">Current Price</th>
+                <th className="p-3 lg:p-4 text-right">Current Price</th>
                 <th
                   className="p-3 lg:p-4 text-right cursor-pointer hover:text-gray-700 dark:hover:text-gray-200 select-none transition-colors"
                   onClick={() => handleSort('stcg')}
@@ -107,7 +110,7 @@ export default function HoldingsTable({
                   Long-Term
                   <SortIcon active={sortConfig.key === 'ltcg'} direction={sortConfig.direction} />
                 </th>
-                <th className="p-3 lg:p-4 text-right hidden md:table-cell">Amount to Sell</th>
+                <th className="p-3 lg:p-4 text-right">Amount to Sell</th>
               </tr>
             </thead>
 
@@ -164,7 +167,7 @@ export default function HoldingsTable({
                       </div>
                     </td>
 
-                    <td className="p-3 lg:p-4 text-right font-medium text-gray-900 dark:text-white hidden sm:table-cell">
+                    <td className="p-3 lg:p-4 text-right font-medium text-gray-900 dark:text-white">
                       <TooltipCell value={asset.currentPrice} />
                     </td>
 
@@ -198,7 +201,7 @@ export default function HoldingsTable({
                       </div>
                     </td>
 
-                    <td className="p-3 lg:p-4 text-right font-medium text-gray-900 dark:text-white hidden md:table-cell">
+                    <td className="p-3 lg:p-4 text-right font-medium text-gray-900 dark:text-white">
                       {isSelected ? `${asset.totalHolding.toFixed(4)} ${asset.coin}` : '-'}
                     </td>
                   </tr>
@@ -206,6 +209,7 @@ export default function HoldingsTable({
               })}
             </tbody>
           </table>
+          </div>
 
           {holdings.length > 4 && (
             <div className="p-4 border-t border-gray-100 dark:border-slate-800">
